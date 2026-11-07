@@ -1,0 +1,69 @@
+X 首页古画背景 / Artwork sources
+
+1. 王翚（Wang Hui），《仿巨然燕文贵山水图》，1713，局部。
+   The Metropolitan Museum of Art, 1979.458.2. Public Domain.
+   https://www.metmuseum.org/art/collection/search/49157
+   Image: https://images.metmuseum.org/CRDImages/as/original/DP204417_CRD.jpg
+
+2. John Constable，《埃塞克斯的威文霍公园》/ Wivenhoe Park, Essex，1816。
+   National Gallery of Art, Widener Collection, 1942.9.10. Public Domain.
+   https://www.nga.gov/artworks/1147-wivenhoe-park-essex
+   Image: https://api.nga.gov/iiif/c49fa4a0-1e3a-4038-b7dd-ad9036146e73/full/!1600,1600/0/default.jpg
+
+3. 王翚（Wang Hui），《山水》/ Landscape，1693。
+   The Metropolitan Museum of Art, 55.211.2. Public Domain.
+   https://www.metmuseum.org/art/collection/search/36071
+   Image: https://images.metmuseum.org/CRDImages/as/original/DP-37658-002.jpg
+
+4. Claude Monet，《日本桥》/ The Japanese Footbridge，1899。
+   National Gallery of Art, 1992.9.1. Public Domain.
+   https://www.nga.gov/artworks/74796-japanese-footbridge
+   Image: https://api.nga.gov/iiif/0b9cefb5-1ee4-401a-8154-8d4039191a28/full/!1600,1600/0/default.jpg
+
+Display: the same work appears on both sides of the original X timeline.
+Landscape works share one continuous viewport composition; the hanging scroll
+is repeated without mirroring so the calligraphy is not reversed.
+Images are resized/compressed for local extension delivery and cropped by CSS
+to fit the viewport. No AI-generated artwork or third-party image requests.
+
+Added in version 1.7.0 (Public Domain museum images):
+
+倪瓒《江渚风林图》 / Wind among the Trees on the Riverbank, 1363
+The Metropolitan Museum of Art, 1989.363.39.
+https://www.metmuseum.org/art/collection/search/41154
+Image: https://images.metmuseum.org/CRDImages/as/original/DT6291.jpg
+
+董其昌《山水图册》选页 / Landscapes after old masters, dated 1630
+The Metropolitan Museum of Art, 1986.266.5a–k.
+https://www.metmuseum.org/art/collection/search/48950
+Image: https://images.metmuseum.org/CRDImages/as/original/DT8375.jpg
+
+董其昌《荆溪招隐图》 / Invitation to Reclusion at Jingxi, 1611
+The Metropolitan Museum of Art, 1990.318.
+https://www.metmuseum.org/art/collection/search/41479
+Image: https://images.metmuseum.org/CRDImages/as/original/DP216493_94.jpg
+
+龚贤《山水图册》选页 / Landscapes, 1680s
+The Metropolitan Museum of Art, 69.242.16–.21.
+https://www.metmuseum.org/art/collection/search/65620
+Image: https://images.metmuseum.org/CRDImages/as/original/DP161003.jpg
+
+梵高《柏树麦田》 / Wheat Field with Cypresses, 1889
+The Metropolitan Museum of Art, 1993.132.
+https://www.metmuseum.org/art/collection/search/436535
+Image: https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg
+
+老勃鲁盖尔《收割者》 / The Harvesters, 1565
+The Metropolitan Museum of Art, 19.164.
+https://www.metmuseum.org/art/collection/search/435809
+Image: https://images.metmuseum.org/CRDImages/ep/original/DP119115.jpg
+
+埃尔·格列柯《托莱多风景》 / View of Toledo, ca. 1599–1600
+The Metropolitan Museum of Art, 29.100.6.
+https://www.metmuseum.org/art/collection/search/436575
+Image: https://images.metmuseum.org/CRDImages/ep/original/DP349564.jpg
+
+伦勃朗《磨坊》/ The Mill, 1645–1648
+National Gallery of Art, Widener Collection, 1942.9.62.
+https://www.nga.gov/artworks/1201-mill
+Image: https://api.nga.gov/iiif/b9d543b3-e55a-490c-b72e-5b038071bc9c/full/!1800,1800/0/default.jpg

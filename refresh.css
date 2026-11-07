@@ -1,0 +1,25 @@
+#x-home-refresh-extension {
+  position: fixed;
+  inset-inline-start: 50%;
+  inset-block-end: max(26px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 0 18px;
+  min-height: 40px;
+  border: 1px solid #1d9bf0;
+  border-radius: 999px;
+  background: #1d9bf0;
+  color: #07131c;
+  font: 600 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+#x-home-refresh-extension:hover {
+  background: #4db5f5;
+}
+#x-home-refresh-extension:focus-visible {
+  outline: 2px solid #1d9bf0;
+  outline-offset: 3px;
+}
+#x-home-refresh-extension:disabled {
+  cursor: wait;
+}

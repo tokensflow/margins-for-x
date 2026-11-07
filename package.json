@@ -1,0 +1,13 @@
+{
+  "name": "x-home-refresh-art",
+  "version": "1.7.0",
+  "private": true,
+  "description": "X 原生时间线刷新与中国、欧洲古画背景 Chrome 扩展",
+  "scripts": {
+    "check": "node --check refresh.js && node --check art.js && node --check tests/refresh.cjs && node --check tests/art.cjs",
+    "test": "node tests/refresh.cjs && node tests/art.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

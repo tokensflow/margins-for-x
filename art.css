@@ -1,0 +1,101 @@
+#x-home-art {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+#x-home-art[hidden], #x-home-art-controls[hidden] { display: none !important; }
+#x-home-art .x-home-art-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: #ded3b8;
+}
+#x-home-art .x-home-art-left { left: 0; width: var(--art-left); }
+#x-home-art .x-home-art-right { left: var(--art-right); right: 0; }
+#x-home-art img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  opacity: .78;
+}
+#x-home-art .x-home-art-right img { left: calc(-1 * var(--art-right)); }
+#x-home-art .x-home-art-left::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(190px, 100%);
+  background: linear-gradient(to right, color-mix(in srgb, var(--art-surface, white) 78%, transparent), transparent);
+}
+#x-home-art[data-layout="scroll"] img {
+  width: 100%;
+  left: 0;
+  object-position: center;
+}
+#x-home-art-controls {
+  position: fixed;
+  z-index: 4;
+  bottom: 100px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid #c9bfa9;
+  border-radius: 6px;
+  color: #39372f;
+  background: #f5f0e6;
+  font: 12px/1.4 system-ui, sans-serif;
+}
+#x-home-art-controls span { color: #696354; }
+#x-home-art-controls select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 18px 4px 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+#x-home-art-controls select:focus-visible { outline: 2px solid #746c58; outline-offset: 3px; }
+#x-home-art-controls .x-art-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #ded6c6;
+}
+#x-home-art-controls .x-art-actions label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#x-home-art-controls input { accent-color: #746c58; margin: 0; }
+#x-home-art-controls button {
+  padding: 5px 8px;
+  border: 1px solid #c9bfa9;
+  border-radius: 4px;
+  background: #fffaf1;
+  color: #39372f;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#x-home-art-controls button:hover { background: #e8dfcd; }
+#x-home-art-controls button:active { transform: translateY(1px); }
+#x-home-art-controls button:focus-visible { outline: 2px solid #746c58; outline-offset: 2px; }
