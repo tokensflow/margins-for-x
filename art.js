@@ -13,6 +13,9 @@
     { file: 'el-greco-1600.jpg', name: '埃尔·格列柯 · 托莱多风景', year: '约1599–1600', layout: 'scroll', night: true },
     { file: 'rembrandt-mill.jpg', name: '伦勃朗 · 磨坊', year: '1645–1648', layout: 'panorama', night: true },
     { file: 'van-der-neer-moonlight.jpg', name: '范德内尔 · 月光下的桥', year: '约1648–1650', layout: 'panorama', night: true },
+    { file: 'dong-yuan-riverbank.jpg', name: '传董源 · 溪岸图', year: '五代南唐', layout: 'scroll', night: true },
+    { file: 'wang-meng-retreat.jpg', name: '王蒙 · 素庵图', year: '约1370', layout: 'scroll', night: true },
+    { file: 'qu-ding-summer.jpg', name: '传屈鼎 · 夏山图', year: '约1050', layout: 'panorama', night: true },
   ];
   const key = 'x-home-refresh:artwork:v2';
   const autoKey = 'x-home-refresh:art-auto:v1';
@@ -68,7 +71,22 @@
   const trigger = document.createElement('button');
   trigger.id = 'x-home-art-trigger';
   trigger.type = 'button';
-  trigger.textContent = '◐';
+  // Lucide image icon, vendored SVG and license in icons/. No runtime download.
+  trigger.innerHTML = `<svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+</svg>`;
   trigger.title = '古画设置';
   trigger.hidden = true;
   trigger.setAttribute('aria-label', '古画设置');
@@ -229,7 +247,7 @@
       background.style.setProperty('--art-right', `${right}px`);
       controls.style.left = `${right + 20}px`;
       controls.style.width = `${Math.min(290, width - right - 40)}px`;
-      trigger.style.left = `${right + 16}px`;
+      trigger.style.left = `${right + 20}px`;
       lastGeometry = geometry;
     }
     background.hidden = !imageReady || selected === artworks.length || left + width - right < 48;

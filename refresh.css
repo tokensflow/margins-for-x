@@ -1,11 +1,15 @@
+:root {
+  --x-home-tools-bottom: max(26px, env(safe-area-inset-bottom));
+  --x-home-tools-height: 40px;
+}
 #x-home-refresh-extension {
   position: fixed;
   inset-inline-start: 50%;
-  inset-block-end: max(26px, env(safe-area-inset-bottom));
+  inset-block-end: var(--x-home-tools-bottom);
   transform: translateX(-50%);
   z-index: 5;
   padding: 0 18px;
-  min-height: 40px;
+  min-height: var(--x-home-tools-height);
   border: 1px solid #1d9bf0;
   border-radius: 999px;
   background: #1d9bf0;

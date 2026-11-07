@@ -18,7 +18,7 @@ function harness(seed={}){
 async function resolveLast(h){h.images.at(-1).resolve();await Promise.resolve();await Promise.resolve();h.flushFrames()}
 (async()=>{
  const h=harness();assert.equal(h.images.length,0,'startup waits for idle');h.flushIdle();assert.equal(h.images.length,1,'only selected art loaded');await resolveLast(h);
- assert.equal(h.select.children.length,14);assert.equal(h.timers.size,0,'automatic mode defaults off');
+ assert.equal(h.select.children.length,17);assert.equal(h.timers.size,0,'automatic mode defaults off');
  const before=h.select.value;h.random.emit('click');await resolveLast(h);assert.notEqual(h.select.value,before,'random avoids current art');
  const paneImages=h.elements.filter(e=>e.tag==='img');assert.equal(paneImages[0].src,paneImages[1].src,'both sides commit same image');
  const count=h.images.length;h.doc.emit('pointerdown');h.doc.emit('keydown');h.observers.at(-1).fn();h.flushFrames();assert.equal(h.images.length,count,'ordinary interaction/post mutations load no art');
@@ -28,16 +28,17 @@ async function resolveLast(h){h.images.at(-1).resolve();await Promise.resolve();
  h.setNow(330000);h.doc.hidden=true;h.fireTimer();assert.equal(h.idle.size,0,'hidden tab does not decode');
  h.doc.hidden=false;h.setNow(360000);h.fireTimer();h.flushIdle();assert.equal(h.images.length,count+1);
  const old=paneImages[0].src;h.doc.emit('pointerdown');await resolveLast(h);assert.equal(paneImages[0].src,old,'input during decode cancels automatic commit');
- h.select.value='13';h.select.emit('change');h.flushFrames();assert.equal(h.auto.checked,false);assert.equal(h.timers.size,0);assert.equal(h.storage.get('x-home-refresh:artwork:v2'),'off');
- const legacy=harness({'x-home-refresh:artwork:v1':'4'});legacy.flushIdle();legacy.flushFrames();assert.equal(legacy.images.length,0,'old off preference remains off');assert.equal(legacy.select.value,'13');
+ h.select.value='16';h.select.emit('change');h.flushFrames();assert.equal(h.auto.checked,false);assert.equal(h.timers.size,0);assert.equal(h.storage.get('x-home-refresh:artwork:v2'),'off');
+ const legacy=harness({'x-home-refresh:artwork:v1':'4'});legacy.flushIdle();legacy.flushFrames();assert.equal(legacy.images.length,0,'old off preference remains off');assert.equal(legacy.select.value,'16');
  const race=harness();race.flushIdle();const initial=race.images[0];race.select.value='8';race.select.emit('change');await resolveLast(race);initial.resolve();await Promise.resolve();assert.equal(race.select.value,'8','old load cannot overwrite new selection');
+ assert.ok(source.includes('Lucide image icon') && source.includes('<svg aria-hidden='),'local accessible SVG icon');
  const theme=harness({'x-home-refresh:artwork:v2':'van-gogh-1889.jpg'});theme.flushIdle();await resolveLast(theme);
  assert.equal(theme.panel.hidden,true,'settings are collapsed initially');theme.trigger.emit('click');assert.equal(theme.panel.hidden,false);theme.doc.emit('keydown',{key:'Escape'});assert.equal(theme.panel.hidden,true);
- theme.mode.value='night';theme.mode.emit('change');await resolveLast(theme);assert.equal(theme.select.value,'12','night switches to moonlit scene');
- for(let n=0;n<8;n++){theme.random.emit('click');await resolveLast(theme);assert.ok([10,11,12].includes(Number(theme.select.value)),'night random stays in dark pool')}
+ theme.mode.value='night';theme.mode.emit('change');await resolveLast(theme);assert.equal(theme.select.value,'15','night switches to a dark scene');
+ for(let n=0;n<8;n++){theme.random.emit('click');await resolveLast(theme);assert.ok([10,11,12,13,14,15].includes(Number(theme.select.value)),'night random stays in dark pool')}
  theme.mode.value='day';theme.mode.emit('change');await resolveLast(theme);assert.equal(theme.select.value,'8','day restores previous painting');
- theme.mode.value='auto';theme.mode.emit('change');theme.setSurface('rgb(0, 0, 0)');theme.observers[0].fn();theme.flushFrames();await resolveLast(theme);assert.ok([10,11,12].includes(Number(theme.select.value)),'auto follows X dark theme');
+ theme.mode.value='auto';theme.mode.emit('change');theme.setSurface('rgb(0, 0, 0)');theme.observers[0].fn();theme.flushFrames();await resolveLast(theme);assert.ok([10,11,12,13,14,15].includes(Number(theme.select.value)),'auto follows X dark theme');
  const off=harness({'x-home-refresh:artwork:v2':'off','x-home-refresh:art-mode:v1':'night'});off.flushIdle();assert.equal(off.images.length,0,'night does not re-enable disabled art');
- const modeRace=harness();modeRace.flushIdle();const oldLoad=modeRace.images[0];modeRace.mode.value='night';modeRace.mode.emit('change');await resolveLast(modeRace);oldLoad.resolve();await Promise.resolve();assert.equal(modeRace.select.value,'12','late day decode cannot overwrite night');
- console.log('PASS: 13 artworks; night pool; X theme following; day restoration; collapsed controls; Escape dismiss; mode race; lazy loading; synchronized sides; no immediate repeat; idle/hidden/input guards; no work on timeline-height updates; off preference migration; stale-image race.');
+ const modeRace=harness();modeRace.flushIdle();const oldLoad=modeRace.images[0];modeRace.mode.value='night';modeRace.mode.emit('change');await resolveLast(modeRace);oldLoad.resolve();await Promise.resolve();assert.equal(modeRace.select.value,'15','late day decode cannot overwrite night');
+ console.log('PASS: 16 artworks; night pool; X theme following; day restoration; collapsed controls; Escape dismiss; mode race; lazy loading; synchronized sides; no immediate repeat; idle/hidden/input guards; no work on timeline-height updates; off preference migration; stale-image race.');
 })().catch(e=>{console.error(e);process.exit(1)});

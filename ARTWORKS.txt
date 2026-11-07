@@ -73,3 +73,18 @@ Added in version 1.8.0:
 National Gallery of Art, Patrons’ Permanent Fund, 1990.6.1. Public Domain.
 https://www.nga.gov/artworks/71369-moonlit-landscape-bridge
 Image: https://api.nga.gov/iiif/642620fe-1a26-4ae8-b93a-a84f8c695b60/full/!1800,1800/0/default.jpg
+
+Added in 1.9.0: 传董源 · 溪岸图 / Riverbank, Southern Tang dynasty (937–76).
+The Metropolitan Museum of Art, 2016.750. Public Domain.
+https://www.metmuseum.org/art/collection/search/39542
+Image: https://images.metmuseum.org/CRDImages/as/original/DP-13074-006.jpg
+
+Added in 1.9.0: 王蒙 · 素庵图 / Simple Retreat, ca. 1370.
+The Metropolitan Museum of Art, 2012.526.2. Public Domain.
+https://www.metmuseum.org/art/collection/search/39550
+Image: https://images.metmuseum.org/CRDImages/as/original/DP274196.jpg
+
+Added in 1.9.0: 传屈鼎 · 夏山图 / Summer Mountains, ca. 1050.
+The Metropolitan Museum of Art, 1973.120.1. Public Domain.
+https://www.metmuseum.org/art/collection/search/39915
+Image: https://images.metmuseum.org/CRDImages/as/original/DP226465.jpg

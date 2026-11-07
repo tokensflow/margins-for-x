@@ -43,7 +43,7 @@
 #x-home-art-controls {
   position: fixed;
   z-index: 4;
-  bottom: 72px;
+  bottom: calc(var(--x-home-tools-bottom) + var(--x-home-tools-height) + 10px);
   max-height: calc(100vh - 100px);
   overflow-y: auto;
   box-sizing: border-box;
@@ -103,18 +103,27 @@
 #x-home-art-controls button:focus-visible { outline: 2px solid #746c58; outline-offset: 2px; }
 #x-home-art-trigger {
   position: fixed;
-  bottom: 26px;
+  bottom: var(--x-home-tools-bottom);
   z-index: 4;
-  width: 32px;
-  height: 32px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--x-home-tools-height);
+  height: var(--x-home-tools-height);
   padding: 0;
   border: 1px solid #bfb7a6;
   border-radius: 50%;
   background: #f5f0e6;
   color: #504b41;
-  opacity: .55;
-  font: 18px/1 system-ui, sans-serif;
+  opacity: .72;
+  line-height: 0;
   cursor: pointer;
+}
+#x-home-art-trigger svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
 }
 #x-home-art-trigger:hover, #x-home-art-trigger:focus-visible,
 #x-home-art-trigger[aria-expanded="true"] { opacity: 1; }
