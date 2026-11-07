@@ -47,15 +47,25 @@
     }
   });
 
+  // The settings can hide this button (refreshButton: false); it is shown by default.
+  let enabled = true;
   function updateButton() {
     preparedButton = undefined;
-    if (/^\/home\/?$/.test(location.pathname)) {
+    if (enabled && /^\/home\/?$/.test(location.pathname)) {
       if (!button.isConnected) document.body.append(button);
     } else {
       button.remove();
     }
   }
 
-  updateButton();
+  chrome.storage.local.get('refreshButton').catch(() => ({})).then(stored => {
+    enabled = stored.refreshButton !== false;
+    updateButton();
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.refreshButton) return;
+    enabled = changes.refreshButton.newValue !== false;
+    updateButton();
+  });
   window.navigation.addEventListener('currententrychange', updateButton);
 })();

@@ -1,4 +1,4 @@
-X 首页古画背景 / Artwork sources
+X 首页古画 / Artwork sources
 
 1. 王翚（Wang Hui），《仿巨然燕文贵山水图》，1713，局部。
    The Metropolitan Museum of Art, 1979.458.2. Public Domain.
@@ -88,3 +88,37 @@ Added in 1.9.0: 传屈鼎 · 夏山图 / Summer Mountains, ca. 1050.
 The Metropolitan Museum of Art, 1973.120.1. Public Domain.
 https://www.metmuseum.org/art/collection/search/39915
 Image: https://images.metmuseum.org/CRDImages/as/original/DP226465.jpg
+
+Added in 2.0.0 (all The Metropolitan Museum of Art, Public Domain). Borders,
+mountings and frames are cropped away; the longest side is resized to at most
+2000 px. Gallery thumbnails in art/thumbs/ are 160 × 120 crops of each image.
+
+沈周、文徵明《合璧山水图》（局部）/ Joint Landscape, ca. 1509 and 1546.
+The Metropolitan Museum of Art, 1990.54. Public Domain.
+https://www.metmuseum.org/art/collection/search/39556
+Image: https://images.metmuseum.org/CRDImages/as/original/DP235702_CRD.jpg
+
+郭熙《树色平远图》/ Old Trees, Level Distance, ca. 1080.
+The Metropolitan Museum of Art, 1981.276. Public Domain.
+https://www.metmuseum.org/art/collection/search/39668
+Image: https://images.metmuseum.org/CRDImages/as/original/DP167812_CRD.jpg
+
+佚名（旧传李成）《寒林策驴图》（局部）/ Travelers in a Wintry Forest, early 12th century.
+The Metropolitan Museum of Art, 1972.121. Public Domain.
+https://www.metmuseum.org/art/collection/search/40003
+Image: https://images.metmuseum.org/CRDImages/as/original/DP154079.jpg
+
+Joseph Mallord William Turner，《从安康圣母教堂门廊眺望威尼斯》/ Venice, from the Porch of Madonna della Salute, ca. 1835.
+The Metropolitan Museum of Art, 99.31. Public Domain.
+https://www.metmuseum.org/art/collection/search/437853
+Image: https://images.metmuseum.org/CRDImages/ep/original/DP169568.jpg
+
+Camille Corot，《阿夫赖城》/ Ville-d'Avray, 1870.
+The Metropolitan Museum of Art, 87.15.141. Public Domain.
+https://www.metmuseum.org/art/collection/search/435988
+Image: https://images.metmuseum.org/CRDImages/ep/original/DP-19283-001.jpg
+
+Caspar David Friedrich，《两人观月》/ Two Men Contemplating the Moon, ca. 1825–30.
+The Metropolitan Museum of Art, 2000.51. Public Domain.
+https://www.metmuseum.org/art/collection/search/438417
+Image: https://images.metmuseum.org/CRDImages/ep/original/DP-31997-001-NEW.jpg

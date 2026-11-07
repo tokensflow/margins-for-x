@@ -1,0 +1,188 @@
+/* The settings panel, shared by the X page (art.css positions it) and the toolbar popup. */
+.x-art-settings, #x-home-art-trigger {
+  --x-art-paper: #f8f4ec;
+  --x-art-field: #fffdf8;
+  --x-art-sunken: #ede6d8;
+  --x-art-line: #e2d9c7;
+  --x-art-ink: #2b2822;
+  --x-art-muted: #736b5c;
+  --x-art-accent: #5f4b2e;
+  --x-art-track: #cdc3ae;
+  --x-art-shadow: 0 8px 28px rgb(48 38 20 / .18), 0 1px 3px rgb(48 38 20 / .14);
+  color: var(--x-art-ink);
+  background: var(--x-art-paper);
+}
+.x-art-settings[data-night="true"], #x-home-art-trigger[data-night="true"] {
+  color-scheme: dark;
+  --x-art-paper: #16181c;
+  --x-art-field: #202327;
+  --x-art-sunken: #0d0e10;
+  --x-art-line: #2f3336;
+  --x-art-ink: #e7e9ea;
+  --x-art-muted: #8b9096;
+  --x-art-accent: #c9b48a;
+  --x-art-track: #3e4246;
+  --x-art-shadow: 0 8px 28px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .04);
+}
+.x-art-settings {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font: 14px/1.4 TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-align: start;
+}
+.x-art-settings * { box-sizing: border-box; }
+.x-art-settings [hidden] { display: none !important; }
+.x-art-settings label { cursor: pointer; }
+.x-art-settings p { margin: 0; }
+.x-art-settings .x-art-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.x-art-settings .x-art-title { font-size: 15px; font-weight: 700; }
+.x-art-settings .x-art-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--x-art-line);
+}
+.x-art-settings[data-off="true"] .x-art-section:not(:last-child) { opacity: .6; }
+.x-art-settings[data-off="true"] .x-art-section:hover { opacity: 1; }
+.x-art-settings .x-art-field { display: flex; flex-direction: column; gap: 6px; }
+.x-art-settings .x-art-label { color: var(--x-art-muted); font-size: 12px; font-weight: 600; }
+.x-art-settings .x-art-hint { color: var(--x-art-muted); font-size: 12px; }
+.x-art-settings .x-art-current { font-size: 14px; font-weight: 600; }
+.x-art-settings .x-art-current + .x-art-hint { margin-top: -4px; }
+
+.x-art-settings .x-art-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--x-art-sunken);
+}
+.x-art-settings .x-art-segmented label { position: relative; }
+.x-art-settings .x-art-segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.x-art-settings .x-art-segmented span {
+  display: block;
+  padding: 5px 4px;
+  border-radius: 7px;
+  color: var(--x-art-muted);
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+.x-art-settings .x-art-segmented label:hover span { color: var(--x-art-ink); }
+.x-art-settings .x-art-segmented input:checked + span {
+  color: var(--x-art-ink);
+  background: var(--x-art-field);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14);
+}
+
+.x-art-settings .x-art-gallery { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.x-art-settings .x-art-region { color: var(--x-art-muted); font-size: 11px; }
+.x-art-settings .x-art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.x-art-settings .x-art-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: var(--x-art-sunken);
+  box-shadow: inset 0 0 0 1px var(--x-art-line);
+  cursor: pointer;
+}
+.x-art-settings .x-art-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.x-art-settings .x-art-tile:hover img { filter: brightness(1.08); }
+.x-art-settings[data-night="true"] .x-art-tile:hover img { filter: brightness(1.25); }
+.x-art-settings .x-art-tile[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--x-art-paper), 0 0 0 4px var(--x-art-accent);
+}
+
+.x-art-settings .x-art-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--x-art-track);
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.x-art-settings .x-art-switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .25);
+  transition: transform .15s;
+}
+.x-art-settings .x-art-switch:checked { background: var(--x-art-accent); }
+.x-art-settings .x-art-switch:checked::before { transform: translateX(16px); }
+.x-art-settings[data-night="true"] .x-art-switch:checked::before { background: #16181c; }
+.x-art-settings .x-art-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.x-art-settings .x-art-nav { display: flex; gap: 6px; }
+.x-art-settings .x-art-nav button {
+  padding: 7px 10px;
+  border: 1px solid var(--x-art-line);
+  border-radius: 999px;
+  color: inherit;
+  background: var(--x-art-field);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.x-art-settings .x-art-nav .x-art-random { flex: 1; font-weight: 600; }
+/* Narrow page panels: random gets its own row, previous/next share the next one. */
+.x-art-settings { container-type: inline-size; }
+@container (max-width: 260px) {
+  .x-art-settings .x-art-nav { flex-wrap: wrap; }
+  .x-art-settings .x-art-nav .x-art-random { flex-basis: 100%; order: -1; }
+  .x-art-settings .x-art-nav .x-art-step { flex: 1; }
+}
+.x-art-settings .x-art-nav button:hover { background: var(--x-art-sunken); }
+.x-art-settings .x-art-nav button:active { transform: translateY(1px); }
+.x-art-settings :focus-visible,
+.x-art-settings .x-art-segmented input:focus-visible + span {
+  outline: 2px solid var(--x-art-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-art-settings .x-art-switch, .x-art-settings .x-art-switch::before { transition: none; }
+}
