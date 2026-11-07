@@ -10,13 +10,20 @@
     { file: 'gong-xian-1680s.jpg', name: '龚贤 · 山水图册（选页）', year: '1680年代', layout: 'panorama' },
     { file: 'van-gogh-1889.jpg', name: '梵高 · 柏树麦田', year: '1889', layout: 'panorama' },
     { file: 'bruegel-1565.jpg', name: '老勃鲁盖尔 · 收割者', year: '1565', layout: 'panorama' },
-    { file: 'el-greco-1600.jpg', name: '埃尔·格列柯 · 托莱多风景', year: '约1599–1600', layout: 'scroll' },
-    { file: 'rembrandt-mill.jpg', name: '伦勃朗 · 磨坊', year: '1645–1648', layout: 'panorama' },
+    { file: 'el-greco-1600.jpg', name: '埃尔·格列柯 · 托莱多风景', year: '约1599–1600', layout: 'scroll', night: true },
+    { file: 'rembrandt-mill.jpg', name: '伦勃朗 · 磨坊', year: '1645–1648', layout: 'panorama', night: true },
+    { file: 'van-der-neer-moonlight.jpg', name: '范德内尔 · 月光下的桥', year: '约1648–1650', layout: 'panorama', night: true },
   ];
   const key = 'x-home-refresh:artwork:v2';
   const autoKey = 'x-home-refresh:art-auto:v1';
+  const modeKey = 'x-home-refresh:art-mode:v1';
+  const dayKey = 'x-home-refresh:art-day:v1';
+  const nightKey = 'x-home-refresh:art-night:v1';
   let selected = 0;
   let autoEnabled = false;
+  let mode = 'auto';
+  let night;
+  const remembered = {};
   try {
     const saved = localStorage.getItem(key);
     if (saved === 'off') selected = artworks.length;
@@ -30,6 +37,10 @@
       else if (Number.isInteger(legacy) && legacy >= 0 && legacy < 4) selected = legacy;
     }
     autoEnabled = localStorage.getItem(autoKey) === 'true' && selected !== artworks.length;
+    const savedMode = localStorage.getItem(modeKey);
+    if (['auto', 'day', 'night'].includes(savedMode)) mode = savedMode;
+    remembered.day = localStorage.getItem(dayKey);
+    remembered.night = localStorage.getItem(nightKey);
   } catch { /* A blocked preference store must not prevent the background. */ }
 
   const background = document.createElement('div');
@@ -52,8 +63,31 @@
   const controls = document.createElement('div');
   controls.id = 'x-home-art-controls';
   controls.hidden = true;
+  controls.setAttribute('role', 'region');
+  controls.setAttribute('aria-label', '古画设置');
+  const trigger = document.createElement('button');
+  trigger.id = 'x-home-art-trigger';
+  trigger.type = 'button';
+  trigger.textContent = '◐';
+  trigger.title = '古画设置';
+  trigger.hidden = true;
+  trigger.setAttribute('aria-label', '古画设置');
+  trigger.setAttribute('aria-controls', controls.id);
+  trigger.setAttribute('aria-expanded', 'false');
+  let panelOpen = false;
+  function closePanel() {
+    panelOpen = false;
+    controls.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+  }
   const caption = document.createElement('span');
   caption.textContent = '古画背景';
+  const modeSelect = document.createElement('select');
+  modeSelect.setAttribute('aria-label', '背景明暗模式');
+  for (const [value, text] of [['auto', '跟随 X 主题'], ['day', '日间背景'], ['night', '夜间背景']]) {
+    modeSelect.add(new Option(text, value));
+  }
+  modeSelect.value = mode;
   const select = document.createElement('select');
   select.setAttribute('aria-label', '古画背景');
   for (const [index, art] of artworks.entries()) {
@@ -72,8 +106,8 @@
   autoCheckbox.checked = autoEnabled;
   autoLabel.append(autoCheckbox, document.createTextNode('每 5 分钟随机'));
   actions.append(randomButton, autoLabel);
-  controls.append(caption, select, actions);
-  document.body.append(controls);
+  controls.append(caption, modeSelect, select, actions);
+  document.body.append(controls, trigger);
 
   let column;
   let frame = 0;
@@ -106,12 +140,43 @@
     /^\/home\/?$/.test(location.pathname) && performance.now() - lastInput >= 15000;
 
   function saveChoice() {
-    try { localStorage.setItem(key, artworks[selected]?.file ?? 'off'); } catch { /* optional */ }
+    try {
+      localStorage.setItem(key, artworks[selected]?.file ?? 'off');
+      if (artworks[selected]) {
+        remembered[night ? 'night' : 'day'] = artworks[selected].file;
+        localStorage.setItem(night ? nightKey : dayKey, artworks[selected].file);
+      }
+    } catch { /* optional */ }
   }
   function randomIndex() {
-    // Sample all other works uniformly, avoiding an immediate repeat.
-    const index = Math.floor(Math.random() * (artworks.length - (selected < artworks.length ? 1 : 0)));
-    return selected < artworks.length && index >= selected ? index + 1 : index;
+    const candidates = artworks.map((art, index) => ({ art, index }))
+      .filter(({ art, index }) => index !== selected && (!night || art.night));
+    return candidates[Math.floor(Math.random() * candidates.length)].index;
+  }
+  function syncTheme(surface = getComputedStyle(document.body).backgroundColor) {
+    const rgb = surface.match(/[\d.]+/g)?.slice(0, 3).map(Number);
+    const xDark = rgb?.length === 3 && (rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722) < 128;
+    const nextNight = mode === 'night' || (mode === 'auto' && xDark);
+    if (nextNight === night) return;
+    if (night === undefined && artworks[selected] && !artworks[selected].night && !remembered.day) {
+      remembered.day = artworks[selected].file;
+      try { localStorage.setItem(dayKey, remembered.day); } catch { /* optional */ }
+    }
+    const wasInitialized = night !== undefined;
+    night = nextNight;
+    for (const el of [background, controls, trigger]) el.dataset.night = String(night);
+    for (let i = 0; i < artworks.length; i++) {
+      select.options[i].hidden = select.options[i].disabled = night && !artworks[i].night;
+    }
+    if (selected === artworks.length) return;
+    const saved = artworks.findIndex(art => art.file === remembered[night ? 'night' : 'day']);
+    let next = selected;
+    if (saved >= 0 && (!night || artworks[saved].night)) next = saved;
+    else if (night && !artworks[selected].night) next = artworks.length - 1;
+    else if (!night && wasInitialized) next = 0;
+    // Theme switches invalidate even a pending old-mode image decode.
+    if (imageGeneration) chooseArtwork(next);
+    else { selected = next; select.value = String(next); }
   }
   function scheduleAuto(delay = 300000) {
     clearTimeout(autoTimer);
@@ -131,7 +196,8 @@
   function updateLayout() {
     frame = 0;
     if (!/^\/home\/?$/.test(location.pathname)) {
-      background.hidden = controls.hidden = true;
+      background.hidden = trigger.hidden = true;
+      closePanel();
       return;
     }
     if (!column?.isConnected) {
@@ -143,11 +209,13 @@
       }
     }
     if (!column) {
-      background.hidden = controls.hidden = true;
+      background.hidden = trigger.hidden = true;
+      closePanel();
       return;
     }
     const bounds = column.getBoundingClientRect();
     const surface = getComputedStyle(document.body).backgroundColor;
+    syncTheme(surface);
     if (surface !== lastSurface) {
       background.style.setProperty('--art-surface', surface);
       lastSurface = surface;
@@ -161,11 +229,14 @@
       background.style.setProperty('--art-right', `${right}px`);
       controls.style.left = `${right + 20}px`;
       controls.style.width = `${Math.min(290, width - right - 40)}px`;
+      trigger.style.left = `${right + 16}px`;
       lastGeometry = geometry;
     }
     background.hidden = !imageReady || selected === artworks.length || left + width - right < 48;
     // Keep all controls out of the original timeline and mobile navigation.
-    controls.hidden = width - right < 250;
+    trigger.hidden = width - right < 250;
+    if (trigger.hidden) closePanel();
+    controls.hidden = !panelOpen || trigger.hidden;
   }
 
   async function chooseArtwork(index = selected, automatic = false) {
@@ -210,6 +281,24 @@
     chooseArtwork(index);
     scheduleAuto();
   });
+  trigger.addEventListener('click', () => {
+    panelOpen = !panelOpen;
+    controls.hidden = !panelOpen;
+    trigger.setAttribute('aria-expanded', String(panelOpen));
+    if (panelOpen) modeSelect.focus();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (panelOpen && !controls.contains(event.target) && !trigger.contains(event.target)) closePanel();
+  }, { passive: true });
+  document.addEventListener('keydown', event => {
+    if (panelOpen && event.key === 'Escape') { closePanel(); trigger.focus(); }
+  });
+  modeSelect.addEventListener('change', () => {
+    mode = modeSelect.value;
+    try { localStorage.setItem(modeKey, mode); } catch { /* optional */ }
+    syncTheme();
+    schedule();
+  });
   randomButton.addEventListener('click', () => {
     chooseArtwork(randomIndex());
     scheduleAuto();
@@ -230,6 +319,7 @@
     if (!column?.isConnected && /^\/home\/?$/.test(location.pathname)) schedule();
   }).observe(document.getElementById('react-root') ?? document.body, { childList: true, subtree: true });
   // Load only the selected artwork. No gallery prefetching and no refresh hook.
+  syncTheme();
   requestIdleCallback(() => {
     // A manual selection may already have started while the initial idle job waited.
     if (!imageGeneration) chooseArtwork();

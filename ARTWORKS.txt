@@ -67,3 +67,9 @@ Image: https://images.metmuseum.org/CRDImages/ep/original/DP349564.jpg
 National Gallery of Art, Widener Collection, 1942.9.62.
 https://www.nga.gov/artworks/1201-mill
 Image: https://api.nga.gov/iiif/b9d543b3-e55a-490c-b72e-5b038071bc9c/full/!1800,1800/0/default.jpg
+
+Added in version 1.8.0:
+范德内尔《月光下的桥》/ Moonlit Landscape with Bridge, probably 1648/1650.
+National Gallery of Art, Patrons’ Permanent Fund, 1990.6.1. Public Domain.
+https://www.nga.gov/artworks/71369-moonlit-landscape-bridge
+Image: https://api.nga.gov/iiif/642620fe-1a26-4ae8-b93a-a84f8c695b60/full/!1800,1800/0/default.jpg
