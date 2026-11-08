@@ -1,5 +1,8 @@
 (() => {
   const { artworks, OFF, indexOf, preferred, forTheme, random: randomIndex, step: stepIndex } = globalThis.xHomeArt;
+  // X uses client-side navigation between the feed and a post. Keep the same artwork
+  // on both routes, including direct post links and their photo/video views.
+  const supportsArtwork = () => /^\/(?:home|(?:[^/]+|i\/web)\/status\/\d+(?:\/(?:photo|video)\/\d+)?)\/?$/.test(location.pathname);
   const store = values => chrome.storage.local.set(values).catch(() => { /* optional */ });
 
   // Preferences live in chrome.storage.local so the toolbar popup shares them. Versions up to 1.9
@@ -159,7 +162,7 @@
       document.addEventListener(event, noteInput, { capture: true, passive: true });
     }
     const canAutoChange = () => autoEnabled && !document.hidden &&
-      /^\/home\/?$/.test(location.pathname) && performance.now() - lastInput >= 15000;
+      supportsArtwork() && performance.now() - lastInput >= 15000;
 
     function saveChoice() {
       const art = artworks[selected];
@@ -207,7 +210,7 @@
 
     function updateLayout() {
       frame = 0;
-      if (!/^\/home\/?$/.test(location.pathname)) {
+      if (!supportsArtwork()) {
         background.hidden = trigger.hidden = true;
         closePanel();
         return;
@@ -329,7 +332,7 @@
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
     // Only reacquire the column when X mounts or replaces it, never scan posts.
     new MutationObserver(() => {
-      if (!column?.isConnected && /^\/home\/?$/.test(location.pathname)) schedule();
+      if (!column?.isConnected && supportsArtwork()) schedule();
     }).observe(document.getElementById('react-root') ?? document.body, { childList: true, subtree: true });
     // Load only the selected artwork. No gallery prefetching and no refresh hook.
     syncTheme();

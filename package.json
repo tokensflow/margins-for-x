@@ -1,6 +1,6 @@
 {
   "name": "x-home-refresh-art",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "X 原生时间线刷新与中国、欧洲古画背景 Chrome 扩展",
   "scripts": {

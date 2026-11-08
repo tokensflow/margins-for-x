@@ -1,5 +1,5 @@
 // Toolbar popup: the same settings as the page panel. It writes chrome.storage.local, and every
-// open X home tab applies the change through storage.onChanged.
+// open X home or post tab applies the change through storage.onChanged.
 (() => {
   const A = globalThis.xHomeArt;
   let prefs = { artwork: A.artworks[0].file, autoRandom: false, mode: 'auto', pageButton: true, refreshButton: true };
@@ -41,7 +41,7 @@
     },
     extraRows: [A.refreshRow(on => set({ refreshButton: on })), {
       id: 'x-art-page-button',
-      text: '在 X 首页显示设置按钮',
+      text: '在首页和帖子详情显示设置按钮',
       hint: '关闭后只从工具栏打开设置',
       onChange: on => set({ pageButton: on }),
     }],

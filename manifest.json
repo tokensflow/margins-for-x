@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "X 首页古画",
-  "version": "2.0.0",
-  "description": "以中国和欧洲的历史绘画装饰 X 首页时间线两侧，并提供原生时间线刷新按钮。",
+  "version": "2.0.1",
+  "description": "以中国和欧洲的历史绘画装饰 X 首页与帖子详情两侧，并提供原生时间线刷新按钮。",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",

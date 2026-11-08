@@ -98,7 +98,7 @@ globalThis.xHomeArt.createSettings = (doc, { getURL, actions, extraRows = [] }) 
   navButton('上一幅', 'x-art-step', () => actions.step(-1)).setAttribute('aria-label', '上一幅作品');
   navButton('随机换一幅', 'x-art-random', () => actions.random());
   navButton('下一幅', 'x-art-step', () => actions.step(1)).setAttribute('aria-label', '下一幅作品');
-  const auto = switchRow('x-art-auto', '每 5 分钟自动换画', '仅在首页空闲时切换', on => actions.setAuto(on));
+  const auto = switchRow('x-art-auto', '每 5 分钟自动换画', '仅在首页或帖子详情空闲时切换', on => actions.setAuto(on));
 
   const choiceSection = el('div', 'x-art-section');
   choiceSection.append(modeField, artField);

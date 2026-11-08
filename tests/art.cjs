@@ -52,13 +52,15 @@ function dom() {
   return { elements, El };
 }
 
-async function harness(local = {}, stored = {}) {
+async function harness(local = {}, stored = {}, pathname = '/home') {
   const { elements, El } = dom();
   const images = [], timers = new Map(), idle = new Map(), frames = new Map(), observers = [], resizes = [];
   let now = 0, id = 0, surface = 'rgb(255, 255, 255)';
   const localStorage = new Map(Object.entries(local));
   const store = chromeStore(stored);
-  const body = new El('body'), column = new El('column');
+  const body = new El('body');
+  let column = new El('column');
+  const navigation = new El('navigation');
   column.parentElement = new El('parent');
   const doc = {
     body, documentElement: { clientWidth: 1700 }, hidden: false, events: {},
@@ -66,8 +68,8 @@ async function harness(local = {}, stored = {}) {
     addEventListener: El.prototype.addEventListener, emit: El.prototype.emit,
   };
   const ctx = {
-    document: doc, location: { pathname: '/home' },
-    window: { addEventListener() {}, navigation: { addEventListener() {} } },
+    document: doc, location: { pathname },
+    window: { addEventListener() {}, navigation },
     localStorage: { getItem: k => localStorage.get(k) ?? null, setItem: (k, v) => localStorage.set(k, v) },
     performance: { now: () => now },
     getComputedStyle: () => ({ backgroundColor: surface }),
@@ -91,6 +93,14 @@ async function harness(local = {}, stored = {}) {
   const tiles = () => elements.filter(e => e.className === 'x-art-tile');
   return {
     elements, images, timers, idle, frames, observers, resizes, doc, column, store, localStorage,
+    navigate(path) { ctx.location.pathname = path; navigation.emit('currententrychange'); },
+    replaceColumn() {
+      if (column) column.isConnected = false;
+      column = new El('column');
+      column.parentElement = new El('parent');
+      observers.at(-1).fn();
+    },
+    removeColumn() { column.isConnected = false; column = null; observers.at(-1).fn(); },
     setNow: n => { now = n; },
     setSurface: s => { surface = s; },
     flushFrames: () => drain(frames),
@@ -222,6 +232,53 @@ async function storageSync() {
   assert.equal(h.store.data.get('xDark'), true, 'the page reports X theme for the popup');
 }
 
+async function postRoutes() {
+  const post = '/NousResearch/status/2118822925445050435';
+  const h = await harness({}, { artwork: 'monet-1899.jpg' });
+  const background = h.elements.find(e => e.id === 'x-home-art');
+  const panes = background.children.map(p => p.children[0]);
+  h.flushIdle(); await resolveLast(h);
+  const loads = h.images.length;
+  for (const route of [post, post + '/photo/1', post + '/video/1', '/i/web/status/123', '/home']) {
+    h.navigate(route); h.flushFrames();
+    assert.equal(background.hidden, false, `background stays visible on ${route}`);
+    assert.equal(h.trigger.hidden, false, 'post settings stay accessible');
+    assert.equal(h.images.length, loads, 'navigation reuses decoded artwork');
+    assert.ok(panes.every(p => p.src.endsWith('/monet-1899.jpg')));
+  }
+  h.navigate(post); h.flushFrames();
+  h.removeColumn(); h.flushFrames();
+  assert.equal(background.hidden, true, 'hide while X replaces its primary column');
+  h.replaceColumn(); h.flushFrames();
+  assert.equal(background.hidden, false, 'post column mount restores background');
+  assert.equal(h.images.length, loads, 'column replacement does not reload art');
+  h.trigger.emit('click');
+  h.navigate('/messages'); h.flushFrames();
+  assert.equal(background.hidden, true, 'unrelated routes remain undecorated');
+  assert.equal(h.panel.hidden, true);
+  h.navigate(post); h.flushFrames();
+  h.store.external({ artwork: 'bruegel-1565.jpg', dayArtwork: 'bruegel-1565.jpg' });
+  await tick(); await resolveLast(h);
+  assert.ok(panes.every(p => p.src.endsWith('/bruegel-1565.jpg')), 'popup changes reach both post sides');
+  h.store.external({ mode: 'night' });
+  await tick(); h.flushFrames(); await resolveLast(h);
+  assert.equal(background.dataset.night, 'true', 'post follows shared night mode');
+  assert.equal(panes[0].src, panes[1].src);
+  h.toggle(h.auto, true); h.setNow(300000); h.fireTimer();
+  assert.equal(h.idle.size, 1, 'idle auto rotation also runs on post detail');
+  h.flushIdle(); await resolveLast(h);
+  assert.equal(panes[0].src, panes[1].src);
+  h.store.external({ artwork: 'off' }); await tick(); h.flushFrames();
+  assert.equal(background.hidden, true, 'background off propagates on post detail');
+
+  const direct = await harness({}, { artwork: 'rembrandt-mill.jpg', mode: 'night' }, post);
+  direct.flushIdle(); await resolveLast(direct);
+  const directBackground = direct.elements.find(e => e.id === 'x-home-art');
+  assert.equal(directBackground.hidden, false, 'direct post link loads the stored artwork');
+  assert.equal(directBackground.dataset.night, 'true');
+  assert.ok(directBackground.children.every(p => p.children[0].src.endsWith('/rembrandt-mill.jpg')));
+}
+
 async function migration() {
   const legacy = await harness({ 'x-home-refresh:artwork:v1': '4' });
   legacy.flushIdle(); legacy.flushFrames();
@@ -336,8 +393,9 @@ async function popup() {
 (async () => {
   await contentScript();
   await storageSync();
+  await postRoutes();
   await migration();
   await themes();
   await popup();
-  console.log('PASS: 22 works in a region-grouped gallery; lazy thumbnails; previous/next order and wrap; on/off switch restores last work; chrome.storage sync with popup both ways; page and refresh button toggles; 1.6 and 1.9 preference migration; night pool for gallery, random and next; X theme following and reporting; day restoration; collapsed controls; Escape dismiss; mode race; lazy loading; synchronized sides; no immediate repeat; idle/hidden/input guards; no work on timeline-height updates; stale-image race; popup mode switch without an X tab.');
+  console.log('PASS: home/post navigation, direct post links and shared preferences; 22 works in a region-grouped gallery; lazy thumbnails; previous/next order and wrap; on/off switch restores last work; chrome.storage sync with popup both ways; page and refresh button toggles; 1.6 and 1.9 preference migration; night pool for gallery, random and next; X theme following and reporting; day restoration; collapsed controls; Escape dismiss; mode race; lazy loading; synchronized sides; no immediate repeat; idle/hidden/input guards; no work on timeline-height updates; stale-image race; popup mode switch without an X tab.');
 })().catch(e => { console.error(e); process.exit(1); });
