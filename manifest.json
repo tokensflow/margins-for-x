@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "X 首页古画",
+  "name": "画边 · Margins: Art for X",
   "version": "2.0.1",
-  "description": "以中国和欧洲的历史绘画装饰 X 首页与帖子详情两侧，并提供原生时间线刷新按钮。",
+  "description": "在 X 时间线两侧的空白处展示中国与欧洲的公有领域名画。Public-domain masterpieces in the margins of X.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
@@ -12,7 +12,7 @@
     "storage"
   ],
   "action": {
-    "default_title": "古画设置",
+    "default_title": "画边设置",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

@@ -28,7 +28,7 @@ globalThis.xHomeArt.createSettings = (doc, { getURL, actions, extraRows = [] }) 
 
   const root = el('div', 'x-art-settings');
   root.setAttribute('role', 'region');
-  root.setAttribute('aria-label', '古画设置');
+  root.setAttribute('aria-label', '画边设置');
 
   const enabled = el('input', 'x-art-switch');
   enabled.type = 'checkbox';

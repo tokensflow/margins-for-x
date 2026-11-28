@@ -1,8 +1,8 @@
 {
-  "name": "x-home-refresh-art",
+  "name": "margins-for-x",
   "version": "2.0.1",
   "private": true,
-  "description": "X 原生时间线刷新与中国、欧洲古画背景 Chrome 扩展",
+  "description": "画边 · Margins: Art for X — Chrome 扩展，在 X 时间线两侧展示公有领域名画",
   "scripts": {
     "check": "node --check artworks.js && node --check settings-ui.js && node --check refresh.js && node --check art.js && node --check popup.js && node --check tests/refresh.cjs && node --check tests/art.cjs",
     "test": "node tests/refresh.cjs && node tests/art.cjs"
