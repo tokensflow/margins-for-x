@@ -1,141 +1,100 @@
-# 画边 · Margins: Art for X
+# Margins: Art for X · 画边
 
-一个无需构建的 Chrome Manifest V3 扩展：在 X 首页和帖子详情两侧的空白处显示同一幅中国或欧洲的公有领域名画，并在首页底部附带一个「刷新帖子」按钮。当前版本为 **2.0.1**。扩展曾名「X 首页刷新」「X 首页古画」，现改为「画边」（英文名 Margins: Art for X）。
+English | [简体中文](README.zh-CN.md)
 
-设置有两个入口，内容完全相同：X 首页或帖子详情右下角的图片按钮，以及 Chrome 工具栏中的扩展图标。在任一处修改，所有已打开的 X 首页和帖子详情都会立即生效。
+Public-domain masterpieces in the empty margins of X.
 
-## 功能
+![Van Gogh's Wheat Field with Cypresses on both sides of the X timeline, with the settings panel open](docs/screenshot-settings.jpg)
 
-- **刷新原生时间线**：优先触发 X 的「显示新帖子」按钮；没有该按钮时，使用 X 的原生首页入口。扩展不会调用整页刷新，也不会复制帖子或替换原生互动组件。按钮默认显示，可在设置中关闭。
-- **两侧统一古画背景**：内置 22 幅作品，中国 12 幅、欧洲 10 幅。背景边界跟随原生帖子栏，中间帖子栏的样式和宽度不由扩展修改。
-- **古画夜间模式**：默认跟随 X 的主题，也可手动选日间或夜间背景。夜间自动选用深色作品，随机也限制在深色作品组内。只改变两侧背景，不替 X 修改中间帖子主题。
-- **收起式设置**：页面上默认只显示右侧靠下的 Lucide 图片图标按钮；点击展开，点击空白处或按 Esc 收起。面板分为三组：顶部的背景开关、明暗与作品、换画方式。
-- **缩略图画廊**：全部作品按「中国」「欧洲」分组显示为缩略图，点击即换；也可用「上一幅」「下一幅」按画廊顺序翻看。缩略图在第一次打开面板时才加载。
-- **工具栏弹窗**：点击 Chrome 工具栏中的扩展图标打开同一套设置，不必在 X 页面上展开面板；弹窗还可以关闭页面上的设置按钮，让 X 首页只保留刷新按钮。
-- **手动选择与随机换画**：左右同步切换，随机选择不会立即重复当前作品。
-- **可选自动随机**：默认关闭。开启后以 5 分钟为间隔尝试换画；不在首页或帖子详情、标签页隐藏或最近 15 秒有点击、按键、滚轮、触摸操作时延后。实际切换时间可能晚于 5 分钟。
-- **本地图片与偏好**：图片随扩展打包，使用时无需访问博物馆网站；选画、明暗和自动切换设置保存在扩展存储中，由页面面板和工具栏弹窗共用。
+Margins is a Chrome extension (Manifest V3, no build step) that fills the blank space on both sides of the X timeline with a Chinese or European painting, the way some new-tab extensions show a masterpiece on every new tab. The same painting continues behind the timeline on the home feed and on post pages. The timeline itself is not touched. It also adds an optional **Refresh posts** button at the bottom of the home feed.
 
-## 安装到 Chrome
+Current version: **2.0.1**. The interface is in Simplified Chinese for now.
 
-1. 下载本仓库 ZIP 并解压，或运行：
+| Chinese landscape | European painting |
+| --- | --- |
+| ![Wang Hui's landscape after Juran and Yan Wengui around the X timeline](docs/screenshot-chinese.jpg) | ![Van Gogh's Wheat Field with Cypresses around the X timeline](docs/screenshot-van-gogh.jpg) |
+
+The timeline posts, accounts, and avatar in these screenshots are mock content.
+
+## Features
+
+- **22 bundled paintings**: 12 Chinese (Wang Hui, Ni Zan, Dong Qichang, Guo Xi, Wang Meng and others) and 10 European (Van Gogh, Monet, Bruegel, Rembrandt, Turner, Friedrich and others), all public domain from The Metropolitan Museum of Art and the National Gallery of Art.
+- **Day and night**: follows X's theme by default. In dark mode only the 9 dark-toned works are used, so the margins do not glare. You can also force day or night.
+- **Gallery**: thumbnails grouped by region; click to switch, or step with previous / next. Both sides always change together.
+- **Shuffle**: pick a random work that is never the current one. Optional auto-shuffle every 5 minutes, which waits while you are reading, typing, scrolling, or the tab is hidden.
+- **Two ways to open settings**: the image button at the bottom right of X, or the extension icon in the Chrome toolbar. Changes apply to every open X tab at once.
+- **Native refresh**: the Refresh posts button clicks X's own "Show new posts" control, or falls back to X's home link. It never reloads the page. It can be turned off.
+- **Fully local**: images ship with the extension. No museum requests, telemetry, remote scripts, or servers.
+
+## Install
+
+1. Download this repository as a ZIP and unzip it, or run:
 
    ```sh
    git clone https://github.com/tokensflow/margins-for-x.git
    ```
 
-2. 在 Chrome 中打开 `chrome://extensions/`。
-3. 开启右上角「开发者模式」。
-4. 点击「加载已解压的扩展程序」，选择本仓库根目录，即包含 `manifest.json` 的文件夹。
-5. 打开并登录 [X 首页](https://x.com/home)。如果安装前已经打开了 X，需要重新打开该标签页或手动重新载入一次，以注入扩展。
-6. 可选：点击工具栏的拼图图标，把「画边」固定到工具栏，方便打开设置弹窗。
+2. Open `chrome://extensions/` in Chrome.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
+5. Open [x.com/home](https://x.com/home). Reload any X tab that was already open.
+6. Optional: pin the extension from the puzzle-piece menu to open settings from the toolbar.
 
-无需 `npm install`、打包工具或 X API 密钥。请保留扩展所在文件夹，Chrome 会继续从该路径读取文件。
+No `npm install`, bundler, or X API key is needed. Keep the folder where it is; Chrome loads the extension from it. After pulling an update, click **Reload** on the extension card and reload X.
 
-更新代码后，在扩展管理页点击本扩展的「重新加载」，再重新打开 X 页面。从 1.9 及更早版本升级时，首次打开 X 首页会自动把原有的选画、明暗和自动切换设置迁入扩展存储。2.0 起新增的 `storage` 权限不会触发 Chrome 的权限提示。这个安装/更新步骤与日常点击「刷新帖子」不同；日常按钮只触发原生时间线操作。
+## Where it shows
 
-## 使用
+The art appears on `/home` and on post detail pages (`/<user>/status/<id>`, `/i/web/status/<id>`, including photo and video routes). Moving between them keeps the same painting. The refresh button only appears on the home feed. When the right margin is narrower than 250 px, the settings button hides so it never covers posts.
 
-- 页面底部中间：点击 **↻ 刷新帖子**。
-- 打开设置：点击页面右侧靠下的 **画边设置（图片图标）**，或点击 Chrome 工具栏中的扩展图标。两处的设置相同、实时同步。
-- 在 **作品** 画廊中点击缩略图选择作品，当前作品带外框，名称、地区与年代显示在画廊上方。点击 **上一幅**、**下一幅** 按画廊顺序切换，到头后循环。
-- 在 **明暗** 中选择「跟随 X」「日间」或「夜间」。日间与夜间分别记住上次的作品；已关闭背景时，切换模式不会自行打开背景。
-- 夜间作品组共 9 幅：中国的传董源《溪岸图》、王蒙《素庵图》、传屈鼎《夏山图》、佚名（旧传李成）《寒林策驴图》，以及欧洲的《月光下的桥》《磨坊》《托莱多风景》《阿夫赖城》《两人观月》。夜间画廊仅显示这九幅，随机换画和上一幅、下一幅都只在其中切换。中国作品和《阿夫赖城》按现存图像的深色调选入，不将其题材改称为夜景。
-- 点击 **随机换一幅**，立即随机选择另一幅作品。
-- 打开 **每 5 分钟自动换画**，启用空闲时自动切换。
-- 关闭面板顶部的 **古画背景** 开关会同时关闭自动切换，刷新帖子按钮仍可使用；再次打开时恢复当前明暗模式上次的作品。背景关闭时选择作品、随机换画或开启自动换画，也会重新打开背景。
-- 关闭 **显示刷新帖子按钮** 后，X 首页底部不再显示刷新按钮，背景和设置不受影响；页面面板和工具栏弹窗里都有这个开关，默认开启。
-- 工具栏弹窗底部的 **在首页和帖子详情显示设置按钮** 默认开启；关闭后页面上不再显示图片按钮，只能从工具栏打开设置。刷新按钮不受影响。
-- 跟随 X 主题时，弹窗使用 X 页面最近一次上报的主题；从未打开过 X 首页时，暂按系统的浅色或深色设置显示。
+## Permissions and data
 
-装饰和控制面板在 `/home` 和帖子详情（`/<用户名>/status/<帖子ID>`、`/i/web/status/<帖子ID>`，含图片与视频子路由）显示。首页进入帖子、返回首页或直接打开帖子链接，都沿用同一幅画及同一套设置；页面跳转不会重新选画。刷新帖子按钮仍只在首页显示。右侧可用空间不足 250 像素时，设置入口和面板会隐藏，避免覆盖帖子；加宽窗口即可再次看到。
+- The content script only runs on `https://x.com/*`.
+- The only permission is `storage`, used to share preferences between the page panel, the toolbar popup, and open tabs. Preferences (selected work, light/dark mode, auto-shuffle, button toggles, and whether X is dark) stay in `chrome.storage.local`.
+- No cookies, history, tabs, or background permissions. No analytics.
 
-## 内置作品
+## Limitations
 
-| 地区 | 作者 | 作品 | 年代 |
-| --- | --- | --- | --- |
-| 中国 | 王翚 | 仿巨然燕文贵山水图（局部） | 1713 |
-| 中国 | 王翚 | 山水 | 1693 |
-| 中国 | 倪瓒 | 江渚风林图 | 1363 |
-| 中国 | 董其昌 | 山水图册（选页） | 1630 |
-| 中国 | 董其昌 | 荆溪招隐图 | 1611 |
-| 中国 | 龚贤 | 山水图册（选页） | 1680 年代 |
-| 欧洲 | 康斯太勃尔 | 埃塞克斯的威文霍公园 | 1816 |
-| 欧洲 | 莫奈 | 日本桥 | 1899 |
-| 欧洲 | 梵高 | 柏树麦田 | 1889 |
-| 欧洲 | 老勃鲁盖尔 | 收割者 | 1565 |
-| 欧洲 | 埃尔·格列柯 | 托莱多风景 | 约 1599–1600 |
-| 欧洲 | 伦勃朗 | 磨坊 | 1645–1648 |
-| 中国 | 传董源 | 溪岸图 | 五代南唐 |
-| 中国 | 王蒙 | 素庵图 | 约 1370 |
-| 中国 | 传屈鼎 | 夏山图 | 约 1050 |
-| 欧洲 | 范德内尔 | 月光下的桥 | 约 1648–1650 |
-| 中国 | 沈周、文徵明 | 合璧山水图（局部） | 约 1509、1546 |
-| 中国 | 郭熙 | 树色平远图 | 约 1080 |
-| 中国 | 佚名（旧传李成） | 寒林策驴图（局部） | 12 世纪初 |
-| 欧洲 | 透纳 | 从安康圣母教堂门廊眺望威尼斯 | 约 1835 |
-| 欧洲 | 柯罗 | 阿夫赖城 | 1870 |
-| 欧洲 | 弗里德里希 | 两人观月 | 约 1825–1830 |
+Margins depends on X's current page structure. An X redesign may require selector updates. The "Show new posts" detection matches Simplified Chinese and English. Tested in desktop Chrome only; it needs Manifest V3, the Navigation API, `requestIdleCallback`, and CSS `color-mix()`.
 
-2.0 新增的六幅按 X 首页的实际样子挑选：日间作品选浅色、低对比的纸本和明亮的水景，X 的黑色导航文字压在左侧画面上仍然清楚；夜间作品选深色绢本、林景和月夜，补足原先只有六幅的夜间组，在 X 的「暗淡」和「熄灯」主题下都不刺眼。主体正好落在画面中央、会被帖子栏挡住的作品不选，或改为两侧各显示一份。
+Only the image being shown is decoded, thumbnails load the first time the panel opens, and auto-shuffle runs in idle time. That keeps the extra work small, but not zero.
 
-图片取自大都会艺术博物馆和美国国家美术馆标注为 Public Domain 的馆藏资源。完整馆藏编号、作品页与图片来源见 [ARTWORKS.txt](ARTWORKS.txt)。图片经过缩放、压缩，并通过 CSS 裁切适配侧栏；横向作品采用连续构图，纵向作品在两侧重复显示；主体集中在画面中部的《树色平远图》《两人观月》也按纵向方式显示，使古树和人物不被帖子栏挡住，不镜像翻转题字。
+## Development
 
-设置按钮和工具栏图标都使用本地内嵌的 [Lucide image 图标](icons/README.md)，保留开源许可。画廊缩略图由 `art/` 中的原图裁切为 160 × 120 像素，位于 `art/thumbs/`，合计约 125 KB。按钮与刷新按钮共用 40 像素高度和底部间距，图标在按钮内居中，展开面板与按钮左边对齐。
-
-## 性能设计与限制
-
-- 刷新逻辑与背景逻辑分别位于 `refresh.js` 和 `art.js`，刷新按钮不触发换画。
-- 只解码当前要显示的图片，不预加载整个图库；缩略图只在第一次打开设置面板时加载。主题变化通过属性观察处理，不使用持续轮询。
-- 首次图片加载尽量推迟到浏览器空闲时间；自动换画使用空闲回调，并在解码后再次确认用户没有开始操作。
-- 时间线高度变化不触发背景重新排版；尺寸更新按动画帧合并。
-- 随机换画不修改原生帖子节点、登录状态、回复框或互动按钮。
-
-这些措施用于减少额外工作，不意味着零 CPU/GPU 开销，也不保证特定刷新毫秒数。刷新仍受 X 的网络、时间线状态和渲染影响。本版本没有进行新增古画功能前后的完整刷新延迟对照实验。
-
-本扩展依赖 X 当前的页面结构和按钮文字。X 改版可能需要调整选择器；新帖子按钮目前匹配简体中文和英文。建议使用支持 Manifest V3、Navigation API、`requestIdleCallback` 和 CSS `color-mix()` 的现代桌面 Chrome。尚未验证其他浏览器和所有第三方 X 扩展的组合。
-
-## 权限与数据
-
-- 内容脚本仅匹配 `https://x.com/*`，用于识别原生控件并添加本地界面。
-- 只申请 `storage` 权限，用于在页面面板、工具栏弹窗和多个 X 标签页之间共享偏好；不申请 cookies、history、tabs 或后台服务权限。
-- 不包含遥测、远程脚本或自建服务器请求；刷新仍由 X 自身发出请求。
-- 偏好保存在扩展的 `chrome.storage.local` 中，包括所选作品、明暗模式、日间与夜间各自上次的作品、自动换画、页面设置按钮和刷新按钮的开关，以及 X 当前是否为深色主题。这些是普通界面偏好，不是保密存储。1.9 及更早版本写在 X 域名 `localStorage` 中的 `x-home-refresh:` 键只在迁移时读取一次，不会被删除或改写。
-- 本仓库不包含账号凭据、时间线截图或个人测速数据。
-
-## 项目结构
-
-```text
-manifest.json       扩展入口、权限与资源声明
-refresh.js/.css     原生刷新入口与底部按钮
-artworks.js         作品列表与选画规则，页面和弹窗共用
-settings-ui.js/.css 设置面板界面，页面和弹窗共用
-art.js/.css         古画边界、页面设置入口、随机与自动切换
-popup.html/.js/.css 工具栏弹窗
-art/                22 幅本地图片；art/thumbs/ 为画廊缩略图
-ARTWORKS.txt        图片来源与馆藏信息
-icons/              Lucide SVG 图标、工具栏 PNG 图标、来源与许可
-tests/              无第三方依赖的逻辑回归测试
-package.json        检查命令，无运行时依赖
-```
-
-## 开发与检查
-
-安装 Node.js 20 或更高版本后，在仓库根目录执行：
+With Node.js 20 or later:
 
 ```sh
 npm run check
 npm test
 ```
 
-检查覆盖原生刷新入口选择、过期按钮处理、路由变化、图片与缩略图延迟加载、两侧同步、随机不重复、画廊顺序与循环、背景开关恢复、1.6 与 1.9 设置迁移、首页与帖子详情路由切换及直接打开、页面与弹窗双向同步、页面按钮与刷新按钮开关、自动换画让路、夜间作品筛选、跟随 X 主题、日间选择恢复、面板收起和异步图片竞态。测试使用轻量模拟 DOM，不代替真实 Chrome 验收，也不测量 X 的网络或屏幕呈现时间。
+The tests use a lightweight mock DOM with no dependencies. They cover refresh target selection, route changes, lazy loading, synchronized sides, the gallery, day/night pools, preference migration, page/popup sync, and auto-shuffle guards. They are not a substitute for checking in real Chrome.
 
-真实页面验收建议：切换全部作品，确认两侧同步且帖子不变；在工具栏弹窗中切换作品和明暗，确认已打开的 X 首页和帖子详情随之变化，进入帖子再返回时不丢失背景；检查窄窗口；分别测试已有「显示新帖子」和没有该入口时的刷新；检查回复框、图片查看和菜单仍可用。
-
-增加作品时，把经过适当压缩的图片加入 `art/`，生成同名缩略图，在 `artworks.js` 的 `artworks` 数组中登记文件、地区、名称、年份和布局，并更新 `ARTWORKS.txt` 与相关测试。缩略图可用 ImageMagick 生成：
-
-```sh
-magick art/新作品.jpg -resize '160x120^' -gravity center -extent 160x120 -strip -quality 75 art/thumbs/新作品.jpg
+```text
+manifest.json       entry point, permissions, resources
+refresh.js/.css     native refresh button
+artworks.js         artwork list and selection rules (page and popup)
+settings-ui.js/.css settings panel (page and popup)
+art.js/.css         margins, page settings button, shuffle and auto-shuffle
+popup.html/.js/.css toolbar popup
+art/                22 bundled images; art/thumbs/ has gallery thumbnails
+ARTWORKS.txt        sources and museum accession numbers
+docs/               README screenshots
+icons/              Lucide icon, toolbar PNGs, and license
+tests/              dependency-free regression tests
 ```
 
-这是独立的个人扩展项目，与 X 及上述博物馆无隶属关系。
+### Adding a painting
+
+Use a public-domain image. Add a compressed copy to `art/`, make a 160 × 120 thumbnail with the same file name, register it in the `artworks` array in `artworks.js` (file, region, title, year, layout), and add its source to `ARTWORKS.txt`:
+
+```sh
+magick art/new-work.jpg -resize '160x120^' -gravity center -extent 160x120 -strip -quality 75 art/thumbs/new-work.jpg
+```
+
+Pull requests with new works are welcome, especially ones that read well behind X's dark themes.
+
+## License
+
+Code is released under the [MIT License](LICENSE). The paintings are public domain; see [ARTWORKS.txt](ARTWORKS.txt) for sources. The Lucide icon is under the [ISC License](icons/LICENSE-lucide.txt).
+
+Margins is an independent project and is not affiliated with X Corp. or with either museum.
