@@ -4,15 +4,19 @@ English | [简体中文](README.zh-CN.md)
 
 Public-domain masterpieces in the empty margins of X.
 
-![Van Gogh's Wheat Field with Cypresses on both sides of the X timeline, with the settings panel open](docs/screenshot-settings.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-settings-night.jpg">
+  <img src="docs/screenshot-settings.jpg" alt="Van Gogh's Wheat Field with Cypresses on both sides of the X timeline, with the settings panel open; in dark mode, Van der Neer's Moonlit Landscape with Bridge behind X's dark theme">
+</picture>
 
 Margins is a Chrome extension (Manifest V3, no build step) that fills the blank space on both sides of the X timeline with a Chinese or European painting, the way some new-tab extensions show a masterpiece on every new tab. The same painting continues behind the timeline on the home feed and on post pages. The timeline itself is not touched. It also adds an optional **Refresh posts** button at the bottom of the home feed.
 
 Current version: **2.0.1**. The interface is in Simplified Chinese for now.
 
-| Chinese landscape | European painting |
-| --- | --- |
-| ![Wang Hui's landscape after Juran and Yan Wengui around the X timeline](docs/screenshot-chinese.jpg) | ![Van Gogh's Wheat Field with Cypresses around the X timeline](docs/screenshot-van-gogh.jpg) |
+| | Chinese landscape | European painting |
+| --- | --- | --- |
+| Day | ![Wang Hui's landscape after Juran and Yan Wengui around the X timeline](docs/screenshot-chinese.jpg) | ![Van Gogh's Wheat Field with Cypresses around the X timeline](docs/screenshot-van-gogh.jpg) |
+| Night | ![Summer Mountains, attributed to Qu Ding, around X's dark timeline](docs/screenshot-night-qu-ding.jpg) | ![Friedrich's Two Men Contemplating the Moon around X's dark timeline](docs/screenshot-night-friedrich.jpg) |
 
 The timeline posts, accounts, and avatar in these screenshots are mock content.
 

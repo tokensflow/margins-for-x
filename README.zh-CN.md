@@ -2,7 +2,10 @@
 
 [English](README.md) | 简体中文
 
-![画边：X 两侧显示梵高《柏树麦田》，右侧为设置面板](docs/screenshot-settings.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-settings-night.jpg">
+  <img src="docs/screenshot-settings.jpg" alt="画边：X 两侧显示梵高《柏树麦田》，右侧为设置面板；深色模式下为 X 深色主题配范德内尔《月光下的桥》">
+</picture>
 
 一个无需构建的 Chrome Manifest V3 扩展：在 X 首页和帖子详情两侧的空白处显示同一幅中国或欧洲的公有领域名画，并在首页底部附带一个「刷新帖子」按钮。当前版本为 **2.0.1**。扩展曾名「X 首页刷新」「X 首页古画」，现改为「画边」（英文名 Margins: Art for X）。
 
